@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codea Seguro | Links</title>
+  <meta name="description" content="Aprende a programar y definir arquitecturas de forma segura.">
+  <meta name="theme-color" content="#12101C">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Codea Seguro | Links">
+  <meta property="og:description" content="Aprende a programar y definir arquitecturas de forma segura.">
+  <meta property="og:url" content="https://links.codeaseguro.dev/">
+  <meta property="og:image" content="https://links.codeaseguro.dev/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/BebasNeue-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="terminal.js"></script>
+</head>
+<body>
+  <main class="terminal">
+    <header class="titlebar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="title">codeaseguro@web: ~</span>
+    </header>
+
+    <div class="screen" id="screen">
+      <p class="line" data-boot><span class="ps1" aria-hidden="true">$</span> <span class="cmd" data-type>whoami</span></p>
+      <div class="identity">
+        <img class="logo" src="assets/logo-codea-seguro.png" alt="Logo de Codea Seguro" width="400" height="400" data-boot>
+        <div>
+          <h1 class="brand" data-boot>Codea Seguro</h1>
+          <p class="tagline" data-boot>Aprende a programar y definir arquitecturas de forma segura.</p>
+        </div>
+      </div>
+
+      <!-- Presentación que se muestra al escribir `whoami`. Cada <p> es un párrafo; class="muted" lo pone en gris.
+           data-help es la descripción del comando que aparece en `help`. -->
+      <template id="whoami" data-help="quién está detrás de Codea Seguro">
+        <p>Soy Adu, la persona detrás de Codea Seguro.</p>
+        <p class="muted">Seguridad | Programación | Arquitectura</p>
+        <p class="warning">warning: no uses root.</p>
+      </template>
+
+      <p class="line" data-boot><span class="ps1" aria-hidden="true">$</span> <span class="cmd" data-type>ls ./links</span></p>
+      <!-- Para agregar un link, copia una línea y cambia href (siempre https://), data-cmd, el nombre y el dominio.
+           data-cmd es lo que se escribe en el prompt: una sola palabra, sin espacios, y distinta de
+           help, ls, open, whoami, clear y sudo. -->
+      <ul class="links" id="links">
+        <li data-boot><a href="https://www.youtube.com/@codeaseguro" data-cmd="youtube" target="_blank" rel="noopener noreferrer"><span class="chevron" aria-hidden="true">&gt;</span><span class="link-name">youtube</span><span class="link-host">youtube.com</span><span class="arrow" aria-hidden="true">-&gt;</span></a></li>
+        <li data-boot><a href="https://github.com/codeaseguro" data-cmd="github" target="_blank" rel="noopener noreferrer"><span class="chevron" aria-hidden="true">&gt;</span><span class="link-name">github</span><span class="link-host">github.com</span><span class="arrow" aria-hidden="true">-&gt;</span></a></li>
+        <li data-boot><a href="https://codeaseguro.dev/" data-cmd="web" target="_blank" rel="noopener noreferrer"><span class="chevron" aria-hidden="true">&gt;</span><span class="link-name">web</span><span class="link-host">codeaseguro.dev</span><span class="arrow" aria-hidden="true">-&gt;</span></a></li>
+        <li data-boot><a href="https://www.instagram.com/codeaseguro/" data-cmd="instagram" target="_blank" rel="noopener noreferrer"><span class="chevron" aria-hidden="true">&gt;</span><span class="link-name">instagram</span><span class="link-host">instagram.com</span><span class="arrow" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+
+      <div class="output" id="output" aria-live="polite"></div>
+
+      <form class="prompt" id="prompt" data-boot hidden>
+        <span class="ps1" aria-hidden="true">$</span>
+        <input id="input" type="text" aria-label="Escribe un comando" placeholder="escribe help" maxlength="200" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      </form>
+    </div>
+  </main>
+</body>
+</html>
